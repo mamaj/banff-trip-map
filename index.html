@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alberta & Rockies Trip Map</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css?v=plan-png-masonry" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Map controls">
+        <header class="title-block">
+          <p class="eyebrow">Alberta + Canadian Rockies</p>
+          <p class="subtitle">
+            Click a marker for photos, priority, and quick map links.
+          </p>
+        </header>
+
+        <nav class="sidebar-tabs" aria-label="Sidebar views">
+          <button class="sidebar-tab is-active" id="placesTab" type="button" aria-controls="placesPanel" aria-selected="true">Places</button>
+          <button class="sidebar-tab" id="planTab" type="button" aria-controls="planPanel" aria-selected="false">Plan</button>
+        </nav>
+
+        <div class="sidebar-panel is-active" id="placesPanel">
+          <section class="control-section">
+            <div class="section-heading">
+              <h2>Priority</h2>
+            </div>
+            <div class="priority-grid" id="priorityFilters"></div>
+          </section>
+
+          <section class="control-section">
+            <div class="section-heading">
+              <h2>Regions</h2>
+              <button class="text-button" id="toggleAll" type="button">All off</button>
+            </div>
+            <div class="category-list" id="categoryFilters"></div>
+          </section>
+
+          <section class="control-section stats-panel">
+            <div>
+              <span class="stat-value" id="visibleCount">0</span>
+              <span class="stat-label">visible places</span>
+            </div>
+            <div>
+              <span class="stat-value" id="mustCount">0</span>
+              <span class="stat-label">must-do</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="sidebar-panel" id="planPanel" hidden>
+          <section class="control-section plan-section">
+            <div class="section-heading">
+              <h2>Day Plan</h2>
+              <button class="text-button" id="showPlanBoard" type="button">Show plan</button>
+            </div>
+            <div class="plan-list" id="planList"></div>
+          </section>
+        </div>
+      </aside>
+
+      <section class="map-wrap" aria-label="Interactive trip map">
+        <div id="map"></div>
+      </section>
+    </main>
+
+    <div class="photo-viewer" id="photoViewer" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
+      <button class="viewer-close" id="viewerClose" type="button" aria-label="Close photo viewer">Close</button>
+      <button class="viewer-nav viewer-prev" id="viewerPrev" type="button" aria-label="Previous photo">&lt;</button>
+      <figure class="viewer-frame">
+        <img id="viewerImage" alt="" />
+        <figcaption id="viewerCaption"></figcaption>
+      </figure>
+      <button class="viewer-nav viewer-next" id="viewerNext" type="button" aria-label="Next photo">&gt;</button>
+    </div>
+
+    <section class="plan-board" id="planBoard" hidden aria-modal="true" role="dialog" aria-label="Full trip plan">
+      <header class="plan-board-header">
+        <div>
+          <p class="eyebrow">Day-by-day route</p>
+          <h2>Trip Plan</h2>
+          <p class="plan-board-hint">Scroll sideways to see every day.</p>
+        </div>
+        <div class="plan-board-actions">
+          <button class="text-button" id="savePlanPng" type="button">Save PNG</button>
+          <button class="text-button" id="closePlanBoard" type="button">Close</button>
+        </div>
+      </header>
+      <div class="plan-board-grid plan-list" id="planBoardList"></div>
+    </section>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+    ></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="./app.js?v=plan-png-masonry"></script>
+  </body>
+</html>
